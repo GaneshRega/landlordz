@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Land Lordz — Monitor, Manage & Farm Your Land Remotely</title>
+  <meta name="description" content="Land Lordz — The complete solution for NRIs and land owners. Monitor your land, arrange site visits, and start farming services remotely.">
+  <meta name="keywords" content="NRI land services, land monitoring, farming services, buy land india, land protection">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* --- General & Variables --- */
+    :root {
+      --color-default: #212529;
+      --color-primary: #2eca6a; /* Green for Farming/Land */
+      --color-secondary: #0d0d0d;
+      --font-default: 'Open Sans', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Marcellus', serif;
+    }
+
+    body {
+      font-family: var(--font-default);
+      color: var(--color-default);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #1c9b4d;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+    }
+
+    /* --- Header --- */
+    .header {
+      background: #fff;
+      transition: all 0.5s;
+      z-index: 997;
+      padding: 15px 0;
+      box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    
+    /* Logo sizing */
+    .logo svg {
+        height: 50px;
+        width: auto;
+        transition: 0.3s;
+    }
+
+    .logo h1 {
+      font-size: 28px;
+      margin: 0;
+      font-weight: 600;
+      color: var(--color-secondary);
+      line-height: 1;
+      transition: 0.3s;
+    }
+
+    .navmenu ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .navmenu li {
+      position: relative;
+    }
+
+    .navmenu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 10px 30px;
+      font-family: var(--font-default);
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      white-space: nowrap;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .navmenu a:hover,
+    .navmenu a.active {
+      color: var(--color-primary);
+    }
+
+    /* Mobile Nav */
+    .mobile-nav-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    @media (max-width: 991px) {
+      .mobile-nav-toggle {
+        display: block;
+      }
+      .navmenu ul {
+        display: none; /* Hidden by default on mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 15px;
+        background: #fff;
+        width: 90%;
+        padding: 10px;
+        box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
+        border-radius: 8px;
+      }
+      .navmenu.mobile-nav-active ul {
+        display: flex;
+      }
+      .navmenu a {
+        padding: 10px 20px;
+      }
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      width: 100%;
+      min-height: 85vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .btn-get-started {
+      font-family: var(--font-default);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 1px;
+      display: inline-block;
+      padding: 12px 40px;
+      border-radius: 50px;
+      transition: 0.5s;
+      margin: 10px;
+      color: #fff;
+      background: var(--color-primary);
+      border: 2px solid var(--color-primary);
+      text-decoration: none;
+    }
+
+    .btn-get-started:hover {
+      background: #25a054;
+      border-color: #25a054;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #fff;
+    }
+    .btn-outline:hover {
+        background: #fff;
+        color: #000;
+    }
+
+    /* --- Stats Section --- */
+    .stats-section {
+        background: var(--color-primary);
+        color: white;
+        padding: 40px 0;
+    }
+    .stat-item h3 {
+        font-size: 36px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .stat-item p {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    /* --- Services Cards --- */
+    .section-title {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-top: 60px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+    .section-title h2:before {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 120px;
+      height: 1px;
+      background: #ddd;
+      bottom: 1px;
+      left: calc(50% - 60px);
+    }
+    .section-title h2:after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--color-primary);
+      bottom: 0;
+      left: calc(50% - 20px);
+    }
+
+    .service-card {
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+      height: 100%;
+      border-bottom: 4px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-bottom: 4px solid var(--color-primary);
+    }
+
+    .service-icon {
+      font-size: 48px;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+
+    /* --- Featured Listings --- */
+    .property-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: 0.3s;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .property-img {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+    }
+    .property-price {
+        color: var(--color-primary);
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    /* --- About / Split Section --- */
+    .about-section {
+      background-color: #f6f7f6;
+      padding: 80px 0;
+    }
+    .img-fluid {
+      border-radius: 8px;
+    }
+
+    /* --- Steps Process --- */
+    .process-step {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .step-number {
+        background: var(--color-primary);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin: 0 auto 20px;
+    }
+
+    /* --- Testimonials --- */
+    .testimonial-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        height: 100%;
+    }
+    .stars {
+        color: #ffc107;
+    }
+
+    /* --- FAQ --- */
+    .accordion-button:not(.collapsed) {
+        background-color: #eafbf0;
+        color: var(--color-primary);
+    }
+    .accordion-button:focus {
+        box-shadow: none;
+        border-color: rgba(46, 202, 106, 0.5);
+    }
+
+    /* --- CTA Section --- */
+    .cta {
+      background: linear-gradient(rgba(46, 202, 106, 0.9), rgba(46, 202, 106, 0.9)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') fixed center center;
+      background-size: cover;
+      padding: 80px 0;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      background: #0d0d0d;
+      color: #fff;
+      padding: 60px 0 30px 0;
+      font-size: 14px;
+    }
+    .footer h4 {
+        color: var(--color-primary);
+        margin-bottom: 20px;
+    }
+    .footer ul {
+        list-style: none;
+        padding: 0;
+    }
+    .footer ul li {
+        padding: 10px 0;
+        border-bottom: 1px solid #333;
+    }
+    .footer a {
+        color: #fff;
+    }
+    .footer a:hover {
+        color: var(--color-primary);
+    }
+
+    /* --- AGGRESSIVE MOBILE RESPONSIVENESS (UPDATED) --- */
+    @media (max-width: 576px) {
+        /* Fix Header & Logo */
+        .header {
+            padding: 10px 0;
+        }
+        .logo svg {
+            height: 35px; /* Shrink logo icon */
+        }
+        .logo h1 {
+            font-size: 20px; /* Shrink logo text */
+        }
+
+        /* Fix Hero Section - Crucial for mobile view */
+        .hero {
+            padding-top: 80px; /* Push content down from fixed header */
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 28px !important; /* Force smaller title */
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 16px !important;
+            line-height: 1.5;
+            padding: 0 10px; /* Prevent text touching screen edges */
+        }
+
+        /* Stack Buttons Vertically */
+        .hero .d-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 15px; /* Proper gap between buttons */
+        }
+        .btn-get-started {
+            width: 100%; /* Full width for easy tapping */
+            max-width: 300px; /* But not too wide */
+            margin: 0 !important;
+            display: block;
+        }
+
+        /* Section Titles */
+        .section-title h2 {
+            font-size: 24px;
+        }
+        .section-title p {
+            font-size: 14px;
+        }
+
+        /* Stats adjustments */
+        .stat-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Card spacing */
+        .service-card, .property-card, .testimonial-card {
+            margin-bottom: 20px;
+        }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header id="header" class="header fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- SVG Logo -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="399.51" height="311.843" viewBox="0 0 399.51 311.843">
+          <g id="Group_106" data-name="Group 106" transform="translate(10 -22.81)">
+            <path id="Path_176" data-name="Path 176" d="M151.569,274.537h-6l18-42.5-1.5-11.5-33-23s-6.825-1.689-6-4.5,8,0,8,0l34,17h3v-4a11.152,11.152,0,0,1-3-6c-.62-5.515,1.969-9.465,7.5-9,4.559.383,8.027,2.425,8,7-.015,2.62-2.5,7.5-2.5,7.5l1,3h4l10.5-11s-1-4,0-5,3-1,3.5.5-1,8.5-1,8.5l-10.5,14.5,1,20c5.5,9,18,22.5,18,22.5h-5.5c-12-6.5-21-17.5-21-17.5Z" fill="#4e4b49"/>
+            <path id="Path_177" data-name="Path 177" d="M151.569,274.537h-6l18-42.5-1.5-11.5-33-23s-6.825-1.689-6-4.5,8,0,8,0l34,17h3v-4a11.152,11.152,0,0,1-3-6c-.62-5.515,1.969-9.465,7.5-9,4.559.383,8.027,2.425,8,7-.015,2.62-2.5,7.5-2.5,7.5l1,3h4l10.5-11s-1-4,0-5,3-1,3.5.5-1,8.5-1,8.5l-10.5,14.5,1,20c5.5,9,18,22.5,18,22.5h-5.5c-12-6.5-21-17.5-21-17.5Z" fill="#4e4b49"/>
+            <path id="Path_178" data-name="Path 178" d="M151.569,274.537h-6l18-42.5-1.5-11.5-33-23s-6.825-1.689-6-4.5,8,0,8,0l34,17h3v-4a11.152,11.152,0,0,1-3-6c-.62-5.515,1.969-9.465,7.5-9,4.559.383,8.027,2.425,8,7-.015,2.62-2.5,7.5-2.5,7.5l1,3h4l10.5-11s-1-4,0-5,3-1,3.5.5-1,8.5-1,8.5l-10.5,14.5,1,20c5.5,9,18,22.5,18,22.5h-5.5c-12-6.5-21-17.5-21-17.5Z" fill="#4e4b49"/>
+            <path id="Path_179" data-name="Path 179" d="M231,275.537h6l-18-42.5,1.5-11.5,33-23s6.825-1.689,6-4.5-8,0-8,0l-34,17h-3v-4a11.145,11.145,0,0,0,3-6c.621-5.515-1.969-9.465-7.5-9-4.559.383-8.026,2.425-8,7,.015,2.62,2.5,7.5,2.5,7.5l-1,3h-4l-10.5-11s1-4,0-5-3-1-3.5.5,1,8.5,1,8.5l10.5,14.5-1,20c-5.5,9-18,22.5-18,22.5h5.5c12-6.5,21-17.5,21-17.5Z" fill="#4e4b49"/>
+            <path id="Path_180" data-name="Path 180" d="M231,275.537h6l-18-42.5,1.5-11.5,33-23s6.825-1.689,6-4.5-8,0-8,0l-34,17h-3v-4a11.145,11.145,0,0,0,3-6c.621-5.515-1.969-9.465-7.5-9-4.559.383-8.026,2.425-8,7,.015,2.62,2.5,7.5,2.5,7.5l-1,3h-4l-10.5-11s1-4,0-5-3-1-3.5.5,1,8.5,1,8.5l10.5,14.5-1,20c-5.5,9-18,22.5-18,22.5h5.5c12-6.5,21-17.5,21-17.5Z" fill="#4e4b49"/>
+            <path id="Path_181" data-name="Path 181" d="M231,275.537h6l-18-42.5,1.5-11.5,33-23s6.825-1.689,6-4.5-8,0-8,0l-34,17h-3v-4a11.145,11.145,0,0,0,3-6c.621-5.515-1.969-9.465-7.5-9-4.559.383-8.026,2.425-8,7,.015,2.62,2.5,7.5,2.5,7.5l-1,3h-4l-10.5-11s1-4,0-5-3-1-3.5.5,1,8.5,1,8.5l10.5,14.5-1,20c-5.5,9-18,22.5-18,22.5h5.5c12-6.5,21-17.5,21-17.5Z" fill="#593010"/>
+            <path id="Path_182" data-name="Path 182" d="M74,139.043c28,5,58.5,26.834,70,37.5-15.5-12.5-52-24-52-24-19.5-6.5-28-1.5-28-1.5,22,5,36.5,11.5,52.5,17.5s15.5,14,15.5,14c-47,6.5-87.5-11.5-87.5-11.5-35.5-16-44.5-32.5-44.5-32.5C40,131.043,45.709,133.991,74,139.043Z" transform="translate(-10 16)" fill="#055d31"/>
+            <path id="Path_183" data-name="Path 183" d="M311.5,140.043c-28,5-58.5,26.834-70,37.5,15.5-12.5,52-24,52-24,19.5-6.5-28-1.5-28-1.5-22,5-52.5,17.5-52.5,17.5-16,6-15.5,14-15.5,14,47,6.5,87.5-11.5,87.5-11.5,35.5-16,44.5-32.5,44.5-32.5C345.5,132.043,339.791,134.991,311.5,140.043Z" transform="translate(4.01 19)" fill="#055d31"/>
+            <path id="Path_184" data-name="Path 184" d="M50.5,64c91.5,12.5,125,91,125,91S161,167,122,142.5C78,112,50.5,64,50.5,64Z" transform="translate(-30.5 11.061)" fill="#12843f"/>
+            <path id="Path_185" data-name="Path 185" d="M335,65c-91.5,12.5-125,91-125,91s14.5,12,53.5-12.5C307.5,113,335,65,335,65Z" transform="translate(1.841 12.395)" fill="#12843f"/>
+            <path id="Path_186" data-name="Path 186" d="M159,111c-28.5-15.5-30-37-30-37l1,1c12.5,22.5,24,24.5,24,24.5,4,1.5-5.5,6,5.5,6,0-25-19-45.5-19-45.5-21-21.5-35-18-35-18,0,11.5-15,36,15,36C132.5,104,159,111,159,111Z" transform="translate(1.5 33.272)" fill="#cecf1b"/>
+            <path id="Path_187" data-name="Path 187" d="M226.5,112c28.5-15.5,30-37,30-37l-1,1c-12.5,22.5-24,24.5-24,24.5-4,1.5-5.5,6-5.5,6,0-25,19-45.5,19-45.5,21-21.5-35-18,35-18,0,11.5-15,36-15,36C253,105,226.5,112,226.5,112Z" transform="translate(-12.159 24)" fill="#cecf1b"/>
+            <path id="Path_188" data-name="Path 188" d="M192.864,0s44,74-2,138C190.864,138,144.865,66.5,192.864,0Z" transform="translate(-4 22.81)" fill="#8bb137"/>
+            <path id="Path_189" data-name="Path 189" d="M168.569,252.537h-6l18-42.5-1.5-11.5-33-23s-6.825-1.689-6-4.5,8,0,8,0l34,17h3v-4a11.152,11.152,0,0,1-3-6c-.62-5.515,1.969-9.465,7.5-9,4.559.383,8.027,2.425,8,7-.015,2.62-2.5,7.5-2.5,7.5l1,3h4l10.5-11s-1-4,0-5,3-1,3.5.5.206,5.383-1,8.5c-2.5,6.463-10.5,14.5-10.5,14.5l1,20c5.5,9,18,22.5,18,22.5h-5.5c-12-6.5-21-17.5-21-17.5Z" fill="#905d2e"/>
+            <path id="Path_190" data-name="Path 190" d="M31,323.5c-11,2-11,11-11,11,9.5,1.5,15-8.5,15-8.5,21,0,37.5-18,37.5-18,39.5,1,60-15.5,60-15.5l33-5L167,274l-21,7.5H131c-11,1-13.5,7.5-13.5,7.5h-14l-3.5,3.5c-14.5-2-26.5,5-26.5,5C50.5,310.5,31,323.5,31,323.5Z" fill="#271a15"/>
+            <path id="Path_191" data-name="Path 191" d="M166.532,275.542c-6.024,5.425-5.522,10.85-5.522,10.85l20.08,1.085c6.526-5.967,7.028-12.385,7.028-12.385Z" fill="#271a15"/>
+            <path id="Path_192" data-name="Path 192" d="M193.65,288.112H206.7s8.443,4.8,14.056,4.882c5.024.075,8.958-.542,10.04-4.34,1.29-4.527-4.016-9.765-4.016-9.765H207.706s-4.921-3.534-9.036-3.8c-5.166-.33-11.445,0-11.546,4.882C187.031,284.468,193.65,288.112,193.65,288.112Z" fill="#271a15"/>
+            <path id="Path_193" data-name="Path 193" d="M232.51,295.085c11,4,17.315-.171,27.5,3.5,4.684,1.688,6.643,4.409,11.5,5.5,4.763,1.069,8.332-2.542,12.5,0,1.886,1.15,2.949,2.679,5,3.5,3.5,1.4,7.332.807,12.5,2,52,12,53,20,64.5,21.5,5.668.739,12.5-1,12.5-1s-4.92-1.391-8-2.5c-13.925-5.016-17.866-17.28-32.5-19.5a77.853,77.853,0,0,0-10-.5s-5.294-5.116-9.5-7c-6.615-2.964-18.5-1.5-18.5-1.5s-.967-2.978-2.5-4c-3-2-17-1.5-17-1.5a38.271,38.271,0,0,0-6.5-4.5c-4-1.9-18.5-1-18.5-1s-8.806-4.952-15-6.5c-2-.5-9.5,0-13,4S229.98,294.165,232.51,295.085Z" fill="#271a15"/>
+          </g>
+        </svg>
+        <h1>Land Lordz</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#marketplace">Buy/Sell</a></li>
+          <li><a href="#how-it-works">Process</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <span class="badge bg-success mb-3 px-3 py-2">Trusted by 5,000+ NRIs</span>
+            <h2>Manage Your Indian Land From Anywhere in the World</h2>
+            <p>Don't let your land sit idle or get encroached. We provide physical verification, farming setup, and buying/selling services through our verified agent network.</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="#services" class="btn-get-started">Request Site Visit</a>
+              <a href="#marketplace" class="btn-get-started btn-outline">View Listings</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section (New) -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-3 mb-md-0 stat-item">
+                    <h3>2,500+</h3>
+                    <p>Acres Managed</p>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0 stat-item">
+                    <h3>500+</h3>
+                    <p>Verified Agents</p>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0 stat-item">
+                    <h3>12,000+</h3>
+                    <p>Monthly Site Visits</p>
+                </div>
+                <div class="col-md-3 stat-item">
+                    <h3>₹450Cr</h3>
+                    <p>Assets Secured</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems We Solve Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h3 class="fw-bold">Is your land safe while you are away?</h3>
+                    <p class="text-muted">Common challenges for NRIs and remote land owners</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded shadow-sm h-100 border-start border-5 border-danger">
+                        <h5 class="fw-bold"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i> Encroachment Risk</h5>
+                        <p class="small text-muted mb-0">Empty land is an easy target for illegal occupation. Without regular visits, you might lose control of your asset.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded shadow-sm h-100 border-start border-5 border-warning">
+                        <h5 class="fw-bold"><i class="bi bi-clipboard-x-fill text-warning me-2"></i> Lack of Maintenance</h5>
+                        <p class="small text-muted mb-0">Wild vegetation can devalue your property and make boundary identification difficult for future buyers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded shadow-sm h-100 border-start border-5 border-info">
+                        <h5 class="fw-bold"><i class="bi bi-graph-down-arrow text-info me-2"></i> Zero Revenue</h5>
+                        <p class="small text-muted mb-0">A valuable asset sitting idle. You are paying property tax but earning nothing from the fertile soil.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Premium Services</h2>
+          <p>Complete land management at your fingertips</p>
+        </div>
+
+        <div class="row gy-4">
+          <!-- Service 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-camera-video"></i>
+              </div>
+              <h3>Live Site Visits</h3>
+              <p>Our agent visits your plot. You get a live video call to see boundaries, current condition, and surroundings in real-time. No travel needed.</p>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-flower1"></i>
+              </div>
+              <h3>Farming as a Service</h3>
+              <p>We connect you with vetted local farmers. They cultivate your land, keep it maintained, and you share the produce or rent. Keeps land safe and active.</p>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-file-earmark-lock"></i>
+              </div>
+              <h3>Docu-Check & Status</h3>
+              <p>Need latest Encumbrance Certificate (EC) or Adangal? Our agents go to local offices to verify current government records for you.</p>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h3>Boundary Fencing</h3>
+              <p>Hire contractors through our app to install fences or boundary stones. Monitor the progress via daily photo updates on your dashboard.</p>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-currency-rupee"></i>
+              </div>
+              <h3>Buy & Sell</h3>
+              <p>Want to exit? We list your property as "Verified by Land Lordz". Buyers trust our listings because we have the latest ground report.</p>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <h3>Concierge Support</h3>
+              <p>A dedicated relationship manager for your portfolio. One point of contact for all your land assets across different states.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketplace Section (New) -->
+    <section id="marketplace" class="bg-light py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investment Opportunities</h2>
+                <p>Premium land assets with integrated management services</p>
+            </div>
+            <div class="row g-4">
+                <!-- Listing 1 -->
+                <div class="col-md-4">
+                    <div class="card property-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1592483648228-b35146a4330c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="property-img" alt="Farm Land">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">Verified Asset</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">5 Acres Mango Orchard</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> Chevella, Telangana</p>
+                            <p class="property-price text-success"><i class="bi bi-gear-wide-connected"></i> <strong>Includes:</strong> Full Maintenance Service</p>
+                            <ul class="list-unstyled small text-muted">
+                                <li><i class="bi bi-check2"></i> Red Soil (High Yield)</li>
+                                <li><i class="bi bi-check2"></i> Security Guard Assigned</li>
+                                <li><i class="bi bi-check2"></i> Drip Irrigation Installed</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-3">
+                            <a href="#" class="btn btn-outline-success w-100">Request Valuation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 2 -->
+                <div class="col-md-4">
+                    <div class="card property-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="property-img" alt="Farm Land">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">Verified Asset</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">2.5 Acres Commercial Plot</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> Nandi Hills, Karnataka</p>
+                            <p class="property-price text-success"><i class="bi bi-briefcase"></i> <strong>Includes:</strong> Legal & Fencing Service</p>
+                            <ul class="list-unstyled small text-muted">
+                                <li><i class="bi bi-check2"></i> Road Facing (40ft)</li>
+                                <li><i class="bi bi-check2"></i> Clear Title Verified</li>
+                                <li><i class="bi bi-check2"></i> Electricity Connection</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-3">
+                            <a href="#" class="btn btn-outline-success w-100">Request Valuation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 3 -->
+                <div class="col-md-4">
+                    <div class="card property-card h-100">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="property-img" alt="Farm Land">
+                            <span class="badge bg-primary position-absolute top-0 end-0 m-2">High ROI Potential</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">10 Acres Rice Field</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> Godavari Dist, AP</p>
+                            <p class="property-price text-success"><i class="bi bi-flower1"></i> <strong>Includes:</strong> Contract Farming</p>
+                            <ul class="list-unstyled small text-muted">
+                                <li><i class="bi bi-check2"></i> Canal Water Access</li>
+                                <li><i class="bi bi-check2"></i> Rich Black Soil</li>
+                                <li><i class="bi bi-check2"></i> Local Farmer Network</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-3">
+                            <a href="#" class="btn btn-outline-success w-100">Request Valuation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-success px-5 rounded-pill">View All Investment Options</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="about-section">
+      <div class="container">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Simple process for peace of mind</p>
+        </div>
+        
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <!-- Placeholder for App Screenshot -->
+            <img src="https://images.unsplash.com/photo-1512428559087-560fa0db99b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80" alt="App Dashboard" class="img-fluid shadow-lg">
+          </div>
+          <div class="col-lg-6 ps-lg-5">
+            <div class="process-step d-flex text-start mb-4">
+                <div class="me-4">
+                    <div class="step-number">1</div>
+                </div>
+                <div>
+                    <h4>Add Your Property</h4>
+                    <p>Login to the app and pin your land location on the map. Upload basic details like survey number and area.</p>
+                </div>
+            </div>
+            <div class="process-step d-flex text-start mb-4">
+                <div class="me-4">
+                    <div class="step-number">2</div>
+                </div>
+                <div>
+                    <h4>Request Service</h4>
+                    <p>Select "Site Visit" or "Start Farming". Pay a nominal fee. An agent is assigned within 24 hours.</p>
+                </div>
+            </div>
+            <div class="process-step d-flex text-start mb-4">
+                <div class="me-4">
+                    <div class="step-number">3</div>
+                </div>
+                <div>
+                    <h4>Receive Updates</h4>
+                    <p>Get a notification when the agent reaches the spot. Join a video call or view the uploaded high-res photos and report in your dashboard.</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farming Detail Section -->
+    <section class="section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold display-6 text-success">Don't just watch. Cultivate.</h3>
+                    <p class="lead mt-3">Turn your idle land into a productive asset with our <strong>Contract Farming</strong> module.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>We find the farmer:</strong> We vet local farmers looking for land.</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Legal Agreements:</strong> We handle the lease paperwork to ensure you retain full ownership rights.</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Monitoring:</strong> Our agents check crop progress monthly.</li>
+                    </ul>
+                    <a href="#" class="btn btn-success mt-3">Start Farming Now</a>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Farming" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (New) -->
+    <section id="testimonials" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer Stories</h2>
+                <p>What land owners are saying about Land Lordz</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"Living in Texas, I was worried about my ancestral land in Warangal. Land Lordz agent visited, fenced it, and now I get monthly farming updates. Highly recommended!"</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" width="50" alt="User">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Rajesh Reddy</h6>
+                                <small class="text-muted">NRI, USA</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"I wanted to buy land near Bangalore but couldn't travel. Their video verification service saved me from a disputed property. Their due diligence is top notch."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle me-3" width="50" alt="User">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Sneha Kapoor</h6>
+                                <small class="text-muted">Software Engineer, Pune</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="fst-italic">"My 10 acres were lying waste. Land Lordz connected me with a local farmer. Now the land is clean, and I get a share of the crop revenue."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="https://randomuser.me/api/portraits/men/85.jpg" class="rounded-circle me-3" width="50" alt="User">
+                            <div>
+                                <h6 class="mb-0 fw-bold">K. Venkat</h6>
+                                <small class="text-muted">Retired Govt Official</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (New) -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our services</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Is my data and land location safe?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes. Your land location is only shared with the assigned verified agent for the duration of the visit. We use bank-grade encryption for all your documents.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How do you verify the agents?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Every agent undergoes a strict background check, including Aadhaar verification and police clearance. We also train them on property inspection protocols.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I sell my land through this app?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely. You can list your property. We will send an agent to verify the details, take photos, and then publish it as a "Verified Listing" which attracts serious buyers faster.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What if the farmer damages my land?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our legal team drafts strict lease agreements that protect the land owner. Additionally, our agents conduct monthly inspections to ensuring farming practices are sustainable.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News/Blog Section (New) -->
+    <section class="py-5 bg-light">
+        <div class="container">
+             <div class="section-title">
+                <h2>Land Insights</h2>
+                <p>Latest news on real estate and agriculture</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog 1">
+                        <div class="card-body">
+                            <small class="text-success fw-bold">LEGAL</small>
+                            <h5 class="card-title mt-2">New Dharani Portal Guidelines for NRIs</h5>
+                            <p class="card-text text-muted small">Understanding the latest changes in land registration and passbook issuance for non-residents.</p>
+                            <a href="#" class="text-success text-decoration-none fw-bold">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog 2">
+                        <div class="card-body">
+                            <small class="text-success fw-bold">FARMING</small>
+                            <h5 class="card-title mt-2">Is Sandalwood Farming Profitable in 2025?</h5>
+                            <p class="card-text text-muted small">An in-depth analysis of long-term timber crops versus seasonal cash crops for investment.</p>
+                            <a href="#" class="text-success text-decoration-none fw-bold">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1464039397837-d7d9d6d5eb8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog 3">
+                        <div class="card-body">
+                            <small class="text-success fw-bold">MARKET</small>
+                            <h5 class="card-title mt-2">Land Prices Surging in Tier-2 Cities</h5>
+                            <p class="card-text text-muted small">Why investors are moving away from metros and investing in agricultural belts near highways.</p>
+                            <a href="#" class="text-success text-decoration-none fw-bold">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h3>Ready to take control of your land?</h3>
+        <p>Join thousands of land owners who sleep peacefully knowing Land Lordz is watching their assets.</p>
+        <a class="btn-get-started border-white" href="#">Download App</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <a href="index.html" class="d-flex align-items-center mb-2 text-decoration-none">
+             <i class="bi bi-tree-fill text-success fs-4 me-2"></i>
+            <span class="fs-4 fw-bold text-white">Land Lordz</span>
+          </a>
+          <p>The trusted platform for buying, selling, and managing agricultural land in India. Built for locals and NRIs alike.</p>
+          <div class="social-links mt-3">
+            <a href="#" class="me-3"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="me-3"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Site Visits</a></li>
+            <li><a href="#">Farming Setup</a></li>
+            <li><a href="#">Legal Verification</a></li>
+            <li><a href="#">Buy Land</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h4>Contact Us</h4>
+          <p>
+            Hi-Tech City, Hyderabad<br>
+            Telangana, India<br><br>
+            <strong>Phone:</strong> +91 98765 43210<br>
+            <strong>Email:</strong> support@landlordz.com
+          </p>
+        </div>
+
+      </div>
+      <div class="text-center mt-4 border-top border-secondary pt-4">
+        <p class="mb-0">&copy; Copyright <strong>Land Lordz</strong>. All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="btn btn-success rounded-circle position-fixed bottom-0 end-0 m-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; z-index: 999;">
+    <i class="bi bi-arrow-up-short fs-2 text-white"></i>
+  </a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // Mobile Nav Toggle
+      const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('#navmenu');
+      
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.addEventListener('click', () => {
+          navMenu.classList.toggle('mobile-nav-active');
+          mobileNavToggleBtn.classList.toggle('bi-list');
+          mobileNavToggleBtn.classList.toggle('bi-x');
+        });
+      }
+
+      // Close mobile nav on link click
+      document.querySelectorAll('#navmenu a').forEach(navLink => {
+        navLink.addEventListener('click', () => {
+          if (navMenu.classList.contains('mobile-nav-active')) {
+            navMenu.classList.remove('mobile-nav-active');
+            mobileNavToggleBtn.classList.toggle('bi-list');
+            mobileNavToggleBtn.classList.toggle('bi-x');
+          }
+        });
+      });
+
+      // Sticky Header
+      const header = document.querySelector('#header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('shadow-sm');
+          header.style.padding = '10px 0';
+        } else {
+          header.classList.remove('shadow-sm');
+          header.style.padding = '15px 0';
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>
